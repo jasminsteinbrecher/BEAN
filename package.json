@@ -1,0 +1,17 @@
+{
+  "name": "operation-bean",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node tools/build.mjs demo && node tools/serve.mjs dist-demo",
+    "preview": "node tools/serve.mjs dist",
+    "build:demo": "node tools/build.mjs demo",
+    "build:production": "node tools/build.mjs production",
+    "validate:content": "node tools/release.mjs validate",
+    "pack:chapter": "node tools/release.mjs pack",
+    "audit:dist": "node tools/build.mjs audit",
+    "test": "node --test tests/*.test.mjs",
+    "test:e2e": "node tests/browser.mjs"
+  }
+}

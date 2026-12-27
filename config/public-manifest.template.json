@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "campaignId": "asvii-operation-bean",
+  "mode": "production",
+  "manifestVersion": 1,
+  "links": {"moodle": null, "wiki": null},
+  "chapters": [
+    {"id":"fundamentals","order":1,"phaseName":"MCC Fundamentals","systemLabel":"Mission computer","awardSlot":"planned","released":false,"contentVersion":null,"bundlePath":null},
+    {"id":"yamcs","order":2,"phaseName":"YAMCS","systemLabel":"Telemetry and commanding","awardSlot":"planned","released":false,"contentVersion":null,"bundlePath":null},
+    {"id":"comms","order":3,"phaseName":"COMMS","systemLabel":"Communications antenna","awardSlot":"planned","released":false,"contentVersion":null,"bundlePath":null},
+    {"id":"role","order":4,"phaseName":"Role-Specific Training","systemLabel":"Operations autonomy","awardSlot":"planned","released":false,"contentVersion":null,"bundlePath":null},
+    {"id":"science","order":5,"phaseName":"Science","systemLabel":"Science payload","awardSlot":"planned","released":false,"contentVersion":null,"bundlePath":null},
+    {"id":"review","order":6,"phaseName":"Consolidation and Review","systemLabel":"Navigation and recovery","awardSlot":"undisclosed","released":false,"contentVersion":null,"bundlePath":null},
+    {"id":"final","order":7,"phaseName":"Final MCC Assessment","systemLabel":"Return clearance","awardSlot":"undisclosed","released":false,"contentVersion":null,"bundlePath":null}
+  ]
+}

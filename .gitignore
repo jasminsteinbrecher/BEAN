@@ -1,0 +1,13 @@
+private/
+dist/
+dist-demo/
+node_modules/
+review/
+*.png
+
+
+.bean-build-*/
+.bean-backup-*/
+specs/
+operation-bean-specifications/
+operation-bean-save.json

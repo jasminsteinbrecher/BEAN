@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "campaignId": "asvii-operation-bean",
+  "private": true,
+  "approvedForProduction": false,
+  "chapterScriptPath": "chapters.json",
+  "chapters": [
+    {"id":"fundamentals","contentVersion":1,"approved":false,"awardDecision":"pending","award":null,"accessoryId":"checklist","upgradeId":"computer"},
+    {"id":"yamcs","contentVersion":1,"approved":false,"awardDecision":"pending","award":null,"accessoryId":"tablet","upgradeId":"telemetry"},
+    {"id":"comms","contentVersion":1,"approved":false,"awardDecision":"pending","award":null,"accessoryId":"headset","upgradeId":"comms"},
+    {"id":"role","contentVersion":1,"approved":false,"awardDecision":"pending","award":null,"accessoryId":"snack-cap","upgradeId":"operations"},
+    {"id":"science","contentVersion":1,"approved":false,"awardDecision":"pending","award":null,"accessoryId":"goggles","upgradeId":"science"},
+    {"id":"review","contentVersion":1,"approved":false,"awardDecision":"pending","award":null,"accessoryId":"scarf","upgradeId":"navigation"},
+    {"id":"final","contentVersion":1,"approved":false,"awardDecision":"pending","award":null,"accessoryId":"home-star","upgradeId":"home"}
+  ],
+  "awardExample": {
+    "kind":"phase-insignia",
+    "title":"REPLACE WITH APPROVED TITLE",
+    "caption":"REPLACE WITH APPROVED CAPTION",
+    "designer":null,
+    "designStatement":null,
+    "alt":"REPLACE WITH APPROVED ARTWORK DESCRIPTION",
+    "downloadAllowed":false,
+    "imagePath":"art/REPLACE-WITH-APPROVED-FILE.png"
+  }
+}
