@@ -9,3 +9,12 @@ dialog{background:var(--surface);color:var(--text);width:min(610px,calc(100% - 2
 @media(max-width:580px){.wrap{width:calc(100% - 24px)}.top-inner{flex-wrap:wrap;gap:8px}.header-actions{width:100%;justify-content:space-between;gap:12px}.progress{flex:1}.scene{aspect-ratio:4/3;min-height:240px}.robot{width:47%;left:26%}.rock{width:16%;left:67%}.scene-tools{display:grid;grid-template-columns:1fr 1fr}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}main.wrap{padding-top:14px}.console>div,.console form{padding:14px}.collection-head{align-items:flex-start}}
 
 .return-landscape{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.scene.home .return-landscape{display:block}.scene.home .landscape{display:none}.scene.home:after{display:none}.props span{background:none;border:0;box-shadow:none}.props svg{width:100%;height:100%;filter:drop-shadow(0 6px 4px #17253699)}
+.scene-target,.scene-target:hover{padding:0;border:0;background:transparent;line-height:0;border-radius:20px;touch-action:manipulation}
+.scene-target{min-width:44px}.scene-target img{display:block;width:100%;pointer-events:none}
+.scene-target:hover img,.scene-target:focus-visible img{filter:drop-shadow(0 0 7px #9ce9eb70)}
+.scene-target:focus-visible{outline-offset:-3px}
+.scene-feedback{padding:9px 14px 0;min-height:44px;font-size:14px;color:var(--textSecondary)}
+.scene-feedback strong{color:var(--text);margin-right:5px}
+.pet-heart{display:none;position:absolute;top:17%;right:10%;color:var(--accent);font-size:clamp(22px,4vw,47px);line-height:1;text-shadow:0 2px 6px var(--ink);pointer-events:none}
+.scene.happy .pet-heart{display:block;animation:pet-heart .55s ease-out both}
+@keyframes pet-heart{from{transform:translateY(12px) scale(.75);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}

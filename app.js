@@ -6,6 +6,7 @@ import {intro,talkLines,petLines,rockLines} from './intro.js';
 
 const $ = id => document.getElementById(id);
 const modal = $('modal'), body = $('modal-content'), scene = $('scene');
+const sceneFeedback = $('scene-feedback');
 const message = $('message'), code = $('code'), status = $('status'), unlock = $('unlock');
 let manifest, save, store, busy = false, focusReturn, lastQuip, idleTimer, reactionTimer, petTime = 0;
 let storageLocked = false, writes = Promise.resolve();
@@ -103,8 +104,9 @@ function paintScene() {
   $('location').textContent=r.final?'EARTHSIDE RETURN BAY':'LUNAR OUTPOST';
   $('rock-name').hidden=!named();
   $('rock').textContent=named()?'Inspect Gregory':'Inspect rock';
+  $('rock-target').setAttribute('aria-label',named()?'Inspect Gregory in the scene':'Inspect the rock in the scene');
   scene.setAttribute('aria-label',(r.final?'BEAN at the fictional Earthside return bay':'BEAN at a quiet lunar outpost')+
-    (named?' with Gregory the rock.':' with a small rock.')+' '+roster()+' systems recovered.');
+    (named()?' with Gregory the rock.':' with a small rock.')+' '+roster()+' systems recovered.');
   const installed=new Set(Object.values(r).map(record=>record.payload.upgradeId));
   for(const item of scene.querySelectorAll('[data-upgrade]')) item.classList.toggle('restored',installed.has(item.dataset.upgrade));
   for(const item of scene.querySelectorAll('[data-slot]')) {
@@ -294,7 +296,8 @@ function settings() {
 function reaction(kind,pool,achievement) {
   const choices=pool.filter(line=>line!==lastQuip);
   lastQuip=choices[Math.floor(Math.random()*choices.length)]||pool[0];
-  message.textContent=lastQuip;
+  const speaker=kind==='inspect'?'Observation':'BEAN';
+  sceneFeedback.replaceChildren(element('strong',speaker+' '),document.createTextNode(lastQuip));
   scene.classList.remove('happy','talk','inspect','sleep');
   scene.classList.add(kind);
   clearTimeout(reactionTimer);
@@ -403,11 +406,11 @@ async function start() {
       button('Continue',()=>modal.close(),'accent'));
   };
   $('talk').onclick=()=>reaction('talk',latest()?.dialogue.length?latest().dialogue:talkLines,'first-hello');
-  $('pet').onclick=()=>{
+  $('pet').onclick=$('pet-target').onclick=()=>{
     if(performance.now()-petTime<1500&&petTime) return;
     petTime=performance.now();reaction('happy',petLines,'bean-friend');telemetry(true);
   };
-  $('rock').onclick=()=>reaction('inspect',named()?rockLines:['A very promising rock.'],named()?'rock-consultant':null);
+  $('rock').onclick=$('rock-target').onclick=()=>reaction('inspect',named()?rockLines:['A very promising rock.'],named()?'rock-consultant':null);
   document.addEventListener('pointerdown',wake);
   document.addEventListener('keydown',wake);
   document.addEventListener('visibilitychange',()=>document.body.classList.toggle('paused',document.hidden));
